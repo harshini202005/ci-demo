@@ -1,4 +1,4 @@
-name: Simple CI
+name: CI-CD Pipeline
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  run-python:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,5 +18,8 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Run Python File
+      - name: Run Python (CI Step)
         run: python hello.py
+
+      - name: Deploy Step (CD Step)
+        run: echo "Deploying application..."
